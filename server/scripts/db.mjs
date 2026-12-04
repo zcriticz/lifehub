@@ -75,7 +75,7 @@ function assertPortFree(port) {
         new Error(
           `A porta ${port} já está em uso por outro programa. ` +
             'Se for um LifeHub que ficou ligado, rode "npm run stop-db" na pasta do projeto. ' +
-            'Se for outro programa, feche-o ou troque LIFEHUB_DB_PORT (e a porta em DATABASE_URL) no arquivo backend/.env.',
+            'Se for outro programa, feche-o ou troque LIFEHUB_DB_PORT (e a porta em DATABASE_URL) no arquivo server/.env.',
         ),
       ),
     );

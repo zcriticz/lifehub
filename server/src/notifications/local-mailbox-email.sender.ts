@@ -8,7 +8,7 @@ import type {
 
 /**
  * Entrega de e-mail para demonstração local: em vez de enviar pela internet,
- * cada mensagem vira um arquivo .txt em backend/mailbox e aparece no terminal.
+ * cada mensagem vira um arquivo .txt em server/mailbox e aparece no terminal.
  * Assim o professor consegue abrir o link de recuperação de senha sem
  * configurar nenhum provedor de e-mail.
  */

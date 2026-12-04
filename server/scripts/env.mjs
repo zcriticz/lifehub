@@ -1,4 +1,4 @@
-// Cria backend/.env com chaves aleatórias na primeira execução.
+// Cria server/.env com chaves aleatórias na primeira execução.
 // Nunca sobrescreve um .env existente: as chaves de criptografia do CPF
 // precisam continuar as mesmas, senão os dados já gravados ficam ilegíveis.
 import { randomBytes } from 'node:crypto';
