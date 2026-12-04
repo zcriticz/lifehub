@@ -6,15 +6,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const backend = join(root, 'backend');
-const frontend = join(root, 'frontend');
+const backend = join(root, 'server');
+const frontend = join(root, 'client');
 
 if (!existsSync(join(backend, 'dist', 'main.js')) || !existsSync(join(frontend, 'node_modules'))) {
   console.error('Rode primeiro:  npm run setup');
   process.exit(1);
 }
 
-const { startDb } = await import(new URL('../backend/scripts/db.mjs', import.meta.url).href);
+const { startDb } = await import(new URL('../server/scripts/db.mjs', import.meta.url).href);
 const cluster = await startDb();
 
 const children = [];
@@ -58,7 +58,7 @@ setTimeout(() => {
 \x1b[1m LifeHub rodando\x1b[0m
    Site:          http://localhost:5173
    API (docs):    http://localhost:3000/api/docs
-   E-mails:       pasta backend/mailbox
+   E-mails:       pasta server/mailbox
 
    Contas de demonstração (senha: LifeHub2026)
      Paciente:    mariana@lifehub.local   (ou CPF 529.982.247-25)
