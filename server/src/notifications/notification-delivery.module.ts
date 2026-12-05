@@ -18,7 +18,7 @@ import { OutboxProcessorService } from './outbox-processor.service';
     OutboxProcessorService,
     NotificationsService,
     NotificationEmailService,
-    // Versão acadêmica: os e-mails ficam numa pasta local (backend/mailbox).
+    // Versão acadêmica: os e-mails ficam numa pasta local (server/mailbox).
     {
       provide: NOTIFICATION_EMAIL_SENDER,
       useClass: LocalMailboxEmailSender,

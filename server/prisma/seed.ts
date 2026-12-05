@@ -100,7 +100,7 @@ const DOCTORS: DoctorSeed[] = [
   { name: 'Dr. Paulo Freitas', email: 'paulo@lifehub.local', cpfBase: '888111444', birth: '1977-04-25', crm: '243198', specialty: 'GERIATRIA', clinic: 'casaforte', bio: 'Geriatra. Cuidado integral da pessoa idosa e da família.', priceCents: 21000, duration: 50, tele: false },
 ];
 
-/** Foto ilustrativa de cada médico (arquivos em frontend/public/assets/photos). */
+/** Foto ilustrativa de cada médico (arquivos em client/public/assets/photos). */
 /** Dá o CNES fictício às clínicas de demonstração que ainda não têm. */
 async function applyDemoClinicCnes(): Promise<void> {
   for (const clinic of CLINICS) {
