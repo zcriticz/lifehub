@@ -7,8 +7,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const backend = join(root, 'backend');
-const frontend = join(root, 'frontend');
+const backend = join(root, 'server');
+const frontend = join(root, 'client');
 
 const major = Number(process.versions.node.split('.')[0]);
 if (major < 22) {
@@ -27,14 +27,14 @@ function run(title, command, cwd) {
 
 // O .env vem antes da instalação: o "prisma generate" que roda ao instalar já o lê.
 // (env.mjs só usa recursos do próprio Node, então funciona sem node_modules.)
-const { ensureEnv } = await import(new URL('../backend/scripts/env.mjs', import.meta.url).href);
+const { ensureEnv } = await import(new URL('../server/scripts/env.mjs', import.meta.url).href);
 const env = ensureEnv();
-console.log(env.created ? '\n✔ Arquivo backend/.env criado com chaves novas' : '\n✔ backend/.env mantido');
+console.log(env.created ? '\n✔ Arquivo server/.env criado com chaves novas' : '\n✔ server/.env mantido');
 
-if (!existsSync(join(backend, 'node_modules'))) run('Instalando dependências do backend', 'npm ci --no-audit --no-fund', backend);
-if (!existsSync(join(frontend, 'node_modules'))) run('Instalando dependências do frontend', 'npm ci --no-audit --no-fund', frontend);
+if (!existsSync(join(backend, 'node_modules'))) run('Instalando dependências do servidor', 'npm ci --no-audit --no-fund', backend);
+if (!existsSync(join(frontend, 'node_modules'))) run('Instalando dependências do cliente', 'npm ci --no-audit --no-fund', frontend);
 
-const { startDb } = await import(new URL('../backend/scripts/db.mjs', import.meta.url).href);
+const { startDb } = await import(new URL('../server/scripts/db.mjs', import.meta.url).href);
 console.log('\n▶ Ligando o banco PostgreSQL local (a primeira vez demora um pouco)');
 const cluster = await startDb();
 try {

@@ -27,7 +27,7 @@ Abra **http://localhost:5173**. Para desligar, `Ctrl+C` no terminal.
 
 Os outros médicos da demonstração também entram com a mesma senha: `rafael`, `andre`, `camila`, `bruno`, `laura` e `paulo` (todos `@lifehub.local`).
 
-Os e-mails do sistema (como o link de recuperação de senha) não saem para a internet: ficam em `backend/mailbox/` e aparecem no terminal.
+Os e-mails do sistema (como o link de recuperação de senha) não saem para a internet: ficam em `server/mailbox/` e aparecem no terminal.
 
 Documentação da API (Swagger): http://localhost:3000/api/docs
 
@@ -70,8 +70,8 @@ Aviso de emergência (192/UPA) em destaque: o LifeHub não é serviço de urgên
 ## Estrutura
 
 ```
-backend/   API NestJS + Prisma (PostgreSQL)
-frontend/  React + Vite + Tailwind (PWA)
+server/    API NestJS + Prisma (PostgreSQL)
+client/    React + Vite + Tailwind (PWA)
 scripts/   setup e dev (comandos da raiz)
 ```
 
@@ -265,7 +265,7 @@ Desative o hotspot/depuração USB se não precisar mais. Nunca execute reset-db
 
 ## Solução de problemas (Windows / PowerShell)
 
-Use os comandos na raiz do repositório LifeHub, salvo indicação em contrário. Mantenha o banco local e os dados existentes. **Não use `npm run reset-db` para corrigir conexão:** esse comando apaga o banco. Não reinstale nem rode o setup novamente como primeira tentativa. Não compartilhe o conteúdo do `backend/.env`, tokens ou chaves de API em prints.
+Use os comandos na raiz do repositório LifeHub, salvo indicação em contrário. Mantenha o banco local e os dados existentes. **Não use `npm run reset-db` para corrigir conexão:** esse comando apaga o banco. Não reinstale nem rode o setup novamente como primeira tentativa. Não compartilhe o conteúdo do `server/.env`, tokens ou chaves de API em prints.
 
 ### Inicialização e atualização
 
@@ -273,7 +273,7 @@ Após atualizar o backend, encerre o terminal de `npm run dev` com Ctrl+C. Na ra
 
 ```powershell
 git pull
-cd backend
+cd server
 npm run build
 cd ..
 $env:HOST = '0.0.0.0'
@@ -281,7 +281,7 @@ $env:PORT = '3000'
 npm run dev
 ```
 
-Só avance se a compilação terminou sem erros. O host acima permite acesso à API pela rede; mantenha o padrão local quando não precisar disso. Se a atualização tiver novas migrações, aplique-as com o banco ligado usando `npx prisma migrate deploy` dentro de backend, seguindo as instruções da versão. Não altere a porta do banco por tentativa e erro.
+Só avance se a compilação terminou sem erros. O host acima permite acesso à API pela rede; mantenha o padrão local quando não precisar disso. Se a atualização tiver novas migrações, aplique-as com o banco ligado usando `npx prisma migrate deploy` dentro de server, seguindo as instruções da versão. Não altere a porta do banco por tentativa e erro.
 
 ### Celular Android: "Sem conexão com o LifeHub"
 
@@ -341,11 +341,11 @@ netsh interface ipv4 show excludedportrange protocol=tcp
 
 A mensagem "porta em uso" do script também pode representar uma falha de permissão ao tentar abrir a porta. Se não houver listener, verifique as exclusões de portas e os processos do PostgreSQL. "No such process" pode indicar PID antigo ou processo principal encerrado; não apague os arquivos de dados nem o postmaster.pid às cegas.
 
-Se houver processo órfão do PostgreSQL embutido, confirme pelo caminho do executável que pertence exatamente ao LifeHub e que o processo principal não está ativo antes de encerrar somente esse processo identificado. Não reutilize PIDs antigos, não finalize todos os processos postgres.exe e não interrompa bancos de outros projetos. Em caso de dúvida, reinicie o Windows normalmente após salvar o trabalho. Só altere a porta se necessário, mantendo LIFEHUB_DB_PORT e DATABASE_URL consistentes. A pasta `backend/.data/postgres` contém os dados locais.
+Se houver processo órfão do PostgreSQL embutido, confirme pelo caminho do executável que pertence exatamente ao LifeHub e que o processo principal não está ativo antes de encerrar somente esse processo identificado. Não reutilize PIDs antigos, não finalize todos os processos postgres.exe e não interrompa bancos de outros projetos. Em caso de dúvida, reinicie o Windows normalmente após salvar o trabalho. Só altere a porta se necessário, mantendo LIFEHUB_DB_PORT e DATABASE_URL consistentes. A pasta `server/.data/postgres` contém os dados locais.
 
 ### Teleconsulta LiveKit (demonstração acadêmica)
 
-No painel LiveKit Cloud, obtenha a URL WebSocket e uma chave de API. Guarde exclusivamente no arquivo local `backend/.env`:
+No painel LiveKit Cloud, obtenha a URL WebSocket e uma chave de API. Guarde exclusivamente no arquivo local `server/.env`:
 
 ```dotenv
 LIVEKIT_DEMO_ENABLED=true
@@ -359,4 +359,3 @@ Reinicie o LifeHub depois de alterar o .env. O provedor Daily não é mais usado
 Se a sala não abrir, confira a configuração sem imprimir os segredos, o horário da consulta, a conta autenticada e a internet. Autorize câmera e microfone no dispositivo. Se a WebView do Expo Go falhar, use a opção de navegador. O teste isolado pelo LiveKit Meet e a integração do LifeHub (painel médico + Chrome no celular, aberto pelo aplicativo) funcionaram sem cartão. A WebView recebeu vídeo, mas não ativou câmera e microfone; use a alternativa pelo navegador. A rede da faculdade e o cenário com dois celulares ainda precisam de teste no local. Não contrate serviços pagos para a demonstração; confirme os limites do plano no painel.
 
 Para dois celulares, a rede Wi-Fi precisa permitir o acesso ao notebook ou deve haver uma conexão alternativa. O painel web pode ser disponibilizado na LAN com `$env:LIFEHUB_LAN = 'true'` antes de `npm run dev`; confira o IP via `ipconfig` e acesse `http://IP-DO-NOTEBOOK:5173/login`. A origem HTTP por IP de rede não é um contexto seguro de câmera: use a alternativa de sala HTTPS no navegador. A rede da faculdade pode isolar dispositivos. Não exponha o backend publicamente. A API, o banco, as consultas e o e-mail local não dependem de internet, desde que os serviços e dependências estejam instalados; LiveKit, mapas e CEP dependem de serviços externos.
-

@@ -5,9 +5,9 @@ coverage/
 .env
 .env.*
 !.env.example
-backend/.data/
-backend/storage/
-backend/mailbox/
-backend/src/generated/
+server/.data/
+server/storage/
+server/mailbox/
+server/src/generated/
 *.tsbuildinfo
 .DS_Store

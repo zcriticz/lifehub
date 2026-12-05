@@ -6,9 +6,9 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "dev": "node scripts/dev.mjs",
-    "test": "npm --prefix backend test && npm --prefix frontend test",
-    "reset-db": "node backend/scripts/db.mjs --reset",
-    "stop-db": "node backend/scripts/db.mjs --stop"
+    "test": "npm --prefix server test && npm --prefix client test",
+    "reset-db": "node server/scripts/db.mjs --reset",
+    "stop-db": "node server/scripts/db.mjs --stop"
   },
   "engines": {
     "node": ">=22"
